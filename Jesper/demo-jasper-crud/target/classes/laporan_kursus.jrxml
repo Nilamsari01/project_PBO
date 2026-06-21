@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<jasperReport name="laporan_kursus"
+    language="java"
+    pageWidth="595"
+    pageHeight="842"
+    columnWidth="515"
+    leftMargin="40"
+    rightMargin="40"
+    topMargin="40"
+    bottomMargin="40"
+    xmlns="http://jasperreports.sourceforge.net/jasperreports"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+                        http://jasperreports.sourceforge.net/xsd/jasperreport.xsd">
+
+    <queryString>
+        <![CDATA[
+            SELECT k.idKursus, k.namaKursus, i.nama AS nama_instruktur 
+            FROM kursus k 
+            LEFT JOIN instruktur i ON k.idInstruktur = i.idInstruktur
+        ]]>
+    </queryString>
+
+    <field name="idKursus" class="java.lang.Integer"/>
+    <field name="namaKursus" class="java.lang.String"/>
+    <field name="nama_instruktur" class="java.lang.String"/>
+
+    <title>
+        <band height="80">
+            <staticText>
+                <reportElement x="0" y="10" width="515" height="40"/>
+                <textElement textAlignment="Center">
+                    <font size="20" isBold="true"/>
+                </textElement>
+                <text><![CDATA[LAPORAN DATA KURSUS ONLINE]]></text>
+            </staticText>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="35">
+            <staticText>
+                <reportElement x="0" y="0" width="80" height="25"/>
+                <textElement>
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[ID KURSUS]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="100" y="0" width="220" height="25"/>
+                <textElement>
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[NAMA KURSUS]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="340" y="0" width="175" height="25"/>
+                <textElement>
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[NAMA INSTRUKTUR]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="30">
+            <textField>
+                <reportElement x="0" y="0" width="80" height="25"/>
+                <textFieldExpression><![CDATA[$F{idKursus}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="100" y="0" width="220" height="25"/>
+                <textFieldExpression><![CDATA[$F{namaKursus}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="340" y="0" width="175" height="25"/>
+                <textFieldExpression><![CDATA[$F{nama_instruktur} != null ? $F{nama_instruktur} : "Belum Ada Instruktur"]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+</jasperReport>
